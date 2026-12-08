@@ -1,0 +1,706 @@
+/* ==========================================================================
+   VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --primary-blue: #18499E;
+    --primary-blue-hover: #12377A;
+    --dark-navy: #020E26;
+    --table-navy: #0C1E3C;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --bg-light-card: #F8FAFC;
+    --white: #FFFFFF;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --navbar-offset: 60px;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--white);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.page-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================================
+   TOP META HEADER
+   ========================================================================== */
+.top-meta-header {
+    background-color: var(--bg-light-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 18px 0;
+}
+
+.meta-bar {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.meta-item i {
+    font-size: 16px;
+    color: var(--primary-blue);
+}
+
+/* ==========================================================================
+   STICKY TAB NAVIGATION
+   ========================================================================== */
+.sticky-tabs {
+    position: sticky;
+    top: var(--navbar-offset);
+    z-index: 1010;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-list {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+    margin-bottom: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tab-list::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-link {
+    display: inline-block;
+    padding: 14px 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-link:hover,
+.tab-link.active {
+    color: var(--primary-blue);
+    font-weight: 600;
+    border-bottom-color: var(--primary-blue);
+}
+
+/* ==========================================================================
+   MAIN CONTENT GRID (2 KOLOM)
+   ========================================================================== */
+.main-wrapper {
+    padding: 36px 0 60px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    gap: 36px;
+    align-items: start;
+}
+
+.content-section {
+    margin-bottom: 36px;
+    scroll-margin-top: 120px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+}
+
+.section-desc {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #475569;
+    text-align: justify;
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   ACCORDION MODUL & CHECKLIST CARD
+   ========================================================================== */
+.accordion-card {
+    background-color: var(--bg-light-card);
+    border: 1px solid #F1F5F9;
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+}
+
+.accordion-icon {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: transform 0.25s ease;
+}
+
+.accordion-card:not(.active) .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    padding: 0 20px 16px;
+    display: block;
+}
+
+.accordion-card:not(.active) .accordion-body {
+    display: none;
+}
+
+.info-box-card {
+    background-color: var(--bg-light-card);
+    border: 1px solid #F1F5F9;
+    border-radius: var(--radius-md);
+    padding: 12px 20px;
+}
+
+.check-list {
+    list-style: none;
+    margin-bottom: 0;
+}
+
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 0;
+    font-size: 13.5px;
+    color: #334155;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.check-list li:last-child {
+    border-bottom: none;
+}
+
+.check-badge {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #94A3B8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    color: #64748B;
+    font-size: 9px;
+}
+
+/* ==========================================================================
+   JADWAL TABLE
+   ========================================================================== */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 0;
+}
+
+.schedule-table thead {
+    background-color: var(--table-navy);
+    color: var(--white);
+}
+
+.schedule-table th {
+    padding: 13px 20px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.schedule-table td {
+    padding: 14px 20px;
+    color: var(--text-dark);
+    border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   STICKY FORM PENDAFTARAN (KANAN)
+   ========================================================================== */
+.right-column {
+    position: sticky;
+    top: 116px;
+}
+
+.registration-card {
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.form-group .required {
+    color: #EF4444;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-dark);
+    background-color: var(--white);
+    border: 1px solid #CBD5E1;
+    border-radius: 999px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #94A3B8;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(24, 73, 158, 0.12);
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 20px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.main-footer {
+    background-color: var(--dark-navy);
+    color: var(--white);
+    padding: 56px 0 28px;
+    font-size: 13.5px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+    display: inline-flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    line-height: 1.1;
+}
+
+.logo-top {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo-bottom {
+    font-size: 13px;
+    font-weight: 600;
+    color: #93C5FD;
+}
+
+.company-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+}
+
+.company-address {
+    color: #CBD5E1;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 420px;
+    margin-bottom: 22px;
+}
+
+.footer-certs {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.cert-label {
+    display: block;
+    font-size: 11.5px;
+    color: #94A3B8;
+    margin-bottom: 8px;
+}
+
+.cert-badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.badge-kemnaker {
+    background: var(--white);
+    color: #065F46;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.badge-iso {
+    background: var(--white);
+    color: var(--dark-navy);
+    font-weight: 800;
+    font-size: 10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.footer-heading {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.footer-nav ul {
+    list-style: none;
+    margin-bottom: 0;
+}
+
+.footer-nav li {
+    margin-bottom: 11px;
+}
+
+.footer-nav a {
+    color: #CBD5E1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-nav a:hover {
+    color: var(--white);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.contact-label {
+    display: block;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.contact-value {
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12.5px;
+    color: #94A3B8;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-links a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.social-links a:hover {
+    background-color: #2563EB;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ANDROID, IPHONE, TABLET)
+   ========================================================================== */
+
+/* 1. Tablet Besar (1114px) */
+@media screen and (max-width: 1114px) {
+    .content-grid {
+        grid-template-columns: 1fr 330px;
+        gap: 24px;
+    }
+}
+
+/* 2. Tablet & iPhone Landscape (890px, 834px, 820px, 800px, 768px) */
+@media screen and (max-width: 890px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .right-column {
+        position: static;
+        order: 1;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+}
+
+/* 3. Tablet Portrait Standar (768px - 834px) */
+@media screen and (max-width: 834px) and (min-width: 768px) {
+    .page-container {
+        padding: 0 28px;
+    }
+}
+
+/* 4. Mobile Large: iPhone Pro Max / Plus & Android (466px, 440px, 430px, 428px, 420px, 414px, 412px, 410px, 402px) */
+@media screen and (max-width: 466px) {
+    .page-container {
+        padding: 0 16px;
+    }
+
+    .meta-bar {
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .meta-item {
+        font-size: 11.5px;
+        text-align: center;
+    }
+
+    .tab-list {
+        gap: 20px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .section-desc {
+        font-size: 13.5px;
+        text-align: left;
+    }
+
+    .registration-card {
+        padding: 18px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-brand {
+        grid-column: span 1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* 5. Mobile Medium: iPhone & Android Standar (393px, 390px, 384px, 375px, 360px) */
+@media screen and (max-width: 393px) {
+    .meta-bar {
+        gap: 8px;
+    }
+
+    .meta-item {
+        font-size: 11px;
+    }
+
+    .accordion-header {
+        padding: 14px 16px;
+        font-size: 13.5px;
+    }
+
+    .accordion-body,
+    .info-box-card {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .check-list li {
+        font-size: 13px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        padding: 11px 14px;
+        font-size: 12.5px;
+    }
+}
+
+/* 6. Mobile Small: iPhone SE / Compact (320px) */
+@media screen and (max-width: 320px) {
+    .page-container {
+        padding: 0 12px;
+    }
+
+    .meta-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .meta-item {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .tab-list {
+        gap: 14px;
+    }
+
+    .tab-link {
+        font-size: 12.5px;
+    }
+
+    .section-title {
+        font-size: 16.5px;
+    }
+
+    .form-group input {
+        padding: 9px 14px;
+        font-size: 12.5px;
+    }
+
+    .btn-submit {
+        font-size: 12.5px;
+        padding: 10px 16px;
+    }
+}
